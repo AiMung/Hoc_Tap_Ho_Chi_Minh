@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#8a0d16" />
+    <title>Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Lexend:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --red: #c1121f;
+            --red-dark: #8a0d16;
+            --maroon-deep: #3a070d;
+            --near-black: #160306;
+            --gold: #d4a017;
+            --gold-dark: #a8790e;
+            --gold-bright: #ffd100;
+            --gold-light: #fdf3d9;
+            --cream: #fbf3e7;
+            --font: 'Be Vietnam Pro', sans-serif;
+            --font-display: 'Lexend', 'Be Vietnam Pro', sans-serif;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--near-black);
+            color: var(--cream);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        button {
+            touch-action: manipulation;
+            font-family: inherit;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* ───────── HERO ───────── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: calc(28px + var(--safe-top)) 20px calc(40px + var(--safe-bottom));
+            overflow: hidden;
+            background:
+                radial-gradient(120% 90% at 50% -10%, var(--red-dark) 0%, var(--maroon-deep) 48%, var(--near-black) 100%);
+        }
+
+        #streakCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            opacity: .85;
+        }
+
+        .hero-vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(80% 60% at 50% 100%, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 60%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 620px;
+            width: 100%;
+        }
+
+        .star-emblem {
+            width: 74px;
+            height: 74px;
+            margin-bottom: 22px;
+            animation: starPulse 3.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(212, 160, 23, .55));
+        }
+
+        @keyframes starPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .eyebrow {
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            background: rgba(212, 160, 23, .12);
+            border: 1px solid rgba(212, 160, 23, .35);
+            padding: 7px 16px;
+            border-radius: 99px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(26px, 6.4vw, 42px);
+            font-weight: 800;
+            line-height: 1.28;
+            letter-spacing: -0.4px;
+            color: #fff;
+            margin-bottom: 14px;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, .35);
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p.lead {
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgba(251, 243, 231, .82);
+            max-width: 480px;
+            margin-bottom: 26px;
+            font-weight: 400;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .14);
+            backdrop-filter: blur(6px);
+            color: var(--cream);
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 9px 15px;
+            border-radius: 99px;
+        }
+
+        .hero-stats span b {
+            color: var(--gold-bright);
+            font-weight: 800;
+        }
+
+        .btn-cta {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 38px;
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-dark) 100%);
+            color: var(--near-black);
+            border: none;
+            border-radius: 14px;
+            font-family: var(--font-display);
+            font-size: 16.5px;
+            font-weight: 800;
+            letter-spacing: .2px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 10px 34px rgba(212, 160, 23, .4), 0 2px 0 rgba(255, 255, 255, .4) inset;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .btn-cta:active {
+            transform: scale(0.97);
+        }
+
+        .btn-cta .arrow {
+            transition: transform .2s ease;
+        }
+
+        .btn-cta:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, .08);
+            border: 1.5px solid rgba(212, 160, 23, .5);
+            color: var(--gold-bright);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 160, 23, .15);
+            box-shadow: 0 10px 30px rgba(212, 160, 23, .25);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        @media(max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            .hero-actions .btn-cta {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .hero-note {
+            margin-top: 16px;
+            font-size: 12px;
+            color: rgba(251, 243, 231, .55);
+            font-weight: 500;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: calc(18px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: rgba(251, 243, 231, .5);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            animation: bob 2s ease-in-out infinite;
+        }
+
+        @keyframes bob {
+
+            0%,
+            100% {
+                transform: translate(-50%, 0);
+            }
+
+            50% {
+                transform: translate(-50%, 6px);
+            }
+        }
+
+        .scroll-cue svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ───────── THỂ LỆ ───────── */
+        .section {
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 64px 22px;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-head .tag {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-head h2 {
+            font-family: var(--font-display);
+            font-size: clamp(21px, 4vw, 28px);
+            font-weight: 800;
+            color: var(--near-black);
+            letter-spacing: -0.3px;
+        }
+
+        body {
+            background: var(--cream);
+        }
+
+        .section.on-dark {
+            background: transparent;
+        }
+
+        /* ───────── NAVBAR ───────── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: calc(12px + var(--safe-top)) 20px 12px;
+            background: rgba(22, 3, 6, .35);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 160, 23, .18);
+            transition: background .3s ease, border-color .3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(22, 3, 6, .82);
+            border-bottom-color: rgba(212, 160, 23, .3);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .nav-brand svg {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+
+        .nav-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .nav-brand-text b {
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: .2px;
+        }
+
+        .nav-brand-text span {
+            font-size: 10px;
+            color: rgba(251, 243, 231, .65);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(251, 243, 231, .82);
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 99px;
+            transition: background .18s ease, color .18s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, .08);
+            color: #fff;
+        }
+
+        .nav-links .btn-nav-cta {
+            margin-left: 6px;
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-dark) 100%);
+            color: var(--near-black);
+            padding: 10px 18px;
+            border-radius: 99px;
+            font-weight: 800;
+        }
+
+        .nav-links .btn-nav-cta:hover {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-dark) 100%);
+            opacity: .92;
+        }
+
+        .nav-hamburger {
+            display: none;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 10px;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 502;
+        }
+
+        .nav-hamburger span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: transform .28s ease, opacity .28s ease;
+        }
+
+        .nav-hamburger.open span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .nav-hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-hamburger.open span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 499;
+            background: rgba(0, 0, 0, .5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease;
+        }
+
+        .mobile-menu-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 501;
+            width: 78%;
+            max-width: 300px;
+            background: var(--maroon-deep);
+            padding: calc(72px + var(--safe-top)) 24px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transform: translateX(100%);
+            transition: transform .32s cubic-bezier(.32, .72, 0, 1);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, .35);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            color: var(--cream);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            padding: 14px 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .mobile-menu .btn-cta {
+            margin-top: 18px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        @media(max-width:860px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+        }
+
+        /* ───────── PLAN DOCUMENT ───────── */
+        .plan-section {
+            background: var(--cream);
+        }
+
+        .plan-doc {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+            border: 1px solid rgba(193, 18, 31, .08);
+            overflow: hidden;
+        }
+
+        .plan-doc-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 2px solid var(--gold);
+            padding: 26px 26px 22px;
+            gap: 18px;
+        }
+
+        .plan-doc-header .col {
+            text-align: center;
+        }
+
+        .plan-doc-header .col b {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--near-black);
+            letter-spacing: .2px;
+            line-height: 1.5;
+        }
+
+        .plan-doc-header .col .org-name {
+            color: var(--red);
+            font-size: 13px;
+        }
+
+        .plan-doc-header .col .underline {
+            width: 44px;
+            height: 2px;
+            background: var(--gold);
+            margin: 6px auto 0;
+        }
+
+        .plan-doc-date {
+            text-align: right;
+            padding: 14px 26px 0;
+            font-size: 12px;
+            font-style: italic;
+            color: #7a6a60;
+        }
+
+        .plan-doc-title {
+            text-align: center;
+            padding: 18px 26px 28px;
+        }
+
+        .plan-doc-title .tag {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 8px;
+        }
+
+        .plan-doc-title h3 {
+            font-family: var(--font-display);
+            font-size: clamp(18px, 3.6vw, 23px);
+            font-weight: 800;
+            color: var(--red-dark);
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .plan-doc-title p {
+            font-size: 13px;
+            color: #5c4a42;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .plan-body {
+            padding: 6px 26px 32px;
+        }
+
+        .plan-block {
+            margin-bottom: 26px;
+        }
+
+        .plan-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .plan-block-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .plan-block-num {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #fff;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .plan-block-head h4 {
+            font-family: var(--font-display);
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--near-black);
+        }
+
+        .plan-list {
+            list-style: none;
+            padding-left: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .plan-list li {
+            position: relative;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: #4a3c35;
+        }
+
+        .plan-list li::before {
+            content: '';
+            position: absolute;
+            left: -16px;
+            top: 9px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .plan-subgroup {
+            margin-bottom: 10px;
+        }
+
+        .plan-subgroup:last-child {
+            margin-bottom: 0;
+        }
+
+        .plan-subgroup-label {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--red-dark);
+            margin-bottom: 7px;
+            padding-left: 40px;
+        }
+
+        @media(max-width:620px) {
+            .plan-doc-header {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .plan-doc-header .col:first-child {
+                padding-bottom: 14px;
+                border-bottom: 1px dashed #e9ecef;
+            }
+
+            .plan-doc-date {
+                text-align: center;
+            }
+
+            .plan-body {
+                padding: 6px 18px 26px;
+            }
+
+            .plan-doc-title {
+                padding: 16px 18px 24px;
+            }
+
+            .plan-list,
+            .plan-subgroup-label {
+                padding-left: 28px;
+            }
+
+            .plan-block-head h4 {
+                font-size: 14.5px;
+            }
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .rule-card {
+            background: #fff;
+            border: 1px solid rgba(193, 18, 31, .08);
+            border-radius: 16px;
+            padding: 22px 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+            position: relative;
+            border-top: 3px solid var(--gold);
+        }
+
+        .rule-num {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--red);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .rule-card h3 {
+            font-family: var(--font-display);
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--near-black);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .rule-card p {
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: #5c4a42;
+        }
+
+        .cta-band {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            border-radius: 20px;
+            padding: 38px 24px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 14px 40px rgba(193, 18, 31, .28);
+        }
+
+        .cta-band h3 {
+            font-family: var(--font-display);
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .cta-band p {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, .82);
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .btn-cta.on-red {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-dark) 100%);
+            color: var(--red-dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 26px 20px calc(26px + var(--safe-bottom));
+            font-size: 11.5px;
+            color: #9a8378;
+            font-weight: 600;
+        }
+
+        @media(max-width:720px) {
+            .rules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:420px) {
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-cta {
+                width: 100%;
+                justify-content: center;
+                padding: 17px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .star-emblem,
+            .scroll-cue {
+                animation: none;
+            }
+        }
+
+        .btn-cta.on-red {
+
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 18px 42px;
+
+            border-radius: 60px;
+
+            text-decoration: none;
+
+            background: linear-gradient(135deg,
+                    #ffd60a,
+                    #ffb703);
+
+            color: #5b0000;
+
+            font-size: 18px;
+            font-weight: 800;
+
+            transition: .35s;
+
+            box-shadow:
+                0 12px 35px rgba(255, 200, 0, .45);
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hiệu ứng quét sáng */
+        .btn-cta.on-red::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: -100%;
+
+            width: 100%;
+            height: 100%;
+
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, .6),
+                    transparent);
+
+            transition: .8s;
+        }
+
+        .btn-cta.on-red:hover::before {
+            left: 100%;
+        }
+
+        .btn-cta.on-red:hover {
+
+            transform: translateY(-6px) scale(1.05);
+
+            box-shadow:
+                0 20px 45px rgba(255, 210, 0, .55);
+        }
+
+        .btn-cta.on-red:active {
+
+            transform: scale(.97);
+        }
+
+        .btn-cta.on-red .arrow {
+
+            transition: .35s;
+            font-size: 22px;
+        }
+
+        .btn-cta.on-red:hover .arrow {
+
+            transform: translateX(8px);
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px) {
+
+            .cta-band {
+
+                padding: 55px 25px;
+
+            }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="#top" class="nav-brand">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="20" cy="20" r="19" fill="var(--red)" />
+                <circle cx="20" cy="20" r="18" fill="none" stroke="var(--gold)" stroke-width="1.6" />
+                <path
+                    d="M 20.0,11.0 L 22.12,17.09 L 28.56,17.22 L 23.42,21.11 L 25.29,27.28 L 20.0,23.6 L 14.71,27.28 L 16.58,21.11 L 11.44,17.22 L 17.88,17.09 Z"
+                    fill="var(--gold)" />
+            </svg>
+            <span class="nav-brand-text">
+                <b>Đoàn TNCS Hồ Chí Minh</b>
+                <span>Cụm 12 – Cụm 16 · P. Xuân Hương</span>
+            </span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#top">Trang chủ</a>
+            <a href="#thelie">Thể lệ</a>
+            <a href="#kehoach">Kế hoạch</a>
+            <a href="scoreboard.html">Bảng xếp hạng</a>
+            <a href="phapluat.html" class="btn-nav-cta">Bắt đầu thi</a>
+        </div>
+
+        <button class="nav-hamburger" id="hamburgerBtn" aria-label="Mở menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#top">Trang chủ</a>
+        <a href="#thelie">Thể lệ</a>
+        <a href="#kehoach">Kế hoạch</a>
+        <a href="scoreboard.html">Bảng xếp hạng</a>
+        <a class="btn-cta" href="phapluat.html">Bắt đầu thi <span class="arrow">→</span></a>
+    </div>
+
+    <section class="hero" id="top">
+        <canvas id="streakCanvas"></canvas>
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+            <svg class="star-emblem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="20" cy="20" r="19" fill="var(--red)" />
+                <circle cx="20" cy="20" r="18" fill="none" stroke="var(--gold)" stroke-width="1.6" />
+                <path
+                    d="M 20.0,11.0 L 22.12,17.09 L 28.56,17.22 L 23.42,21.11 L 25.29,27.28 L 20.0,23.6 L 14.71,27.28 L 16.58,21.11 L 11.44,17.22 L 17.88,17.09 Z"
+                    fill="var(--gold)" />
+            </svg>
+
+            <span class="eyebrow">Chi đoàn Cụm 12 – Cụm 16 · P. Xuân Hương, Đà Lạt</span>
+
+            <h1>Học tập và làm theo <em>tư tưởng, đạo đức, phong cách</em> Hồ Chí Minh</h1>
+
+            <p class="lead">Cuộc thi trắc nghiệm trực tuyến dành cho đoàn viên thanh niên — cùng ôn lại những bài học
+                quý báu về đức và tài, rèn luyện bản lĩnh để xứng đáng là chủ nhân tương lai của nước nhà.</p>
+
+            <div class="hero-stats">
+                <span>📋 <b>20</b> câu hỏi</span>
+                <span>⏱️ Không giới hạn giờ</span>
+                <span>🏆 Kết quả tức thì</span>
+            </div>
+
+            <div class="hero-actions">
+                <a class="btn-cta" href="phapluat.html">
+                    Bắt đầu thi <span class="arrow">→</span>
+                </a>
+                <a class="btn-cta btn-secondary" href="scoreboard.html">
+                    Xem bảng xếp hạng <span class="arrow">🏆</span>
+                </a>
+            </div>
+            <div class="hero-note">Chỉ mất khoảng 5–7 phút để hoàn thành</div>
+        </div>
+
+        <div class="scroll-cue">
+            Thể lệ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M6 9l6 6 6-6" />
+            </svg>
+        </div>
+    </section>
+
+    <section class="section" id="thelie">
+        <div class="section-head">
+            <div class="tag">Thể lệ tham gia</div>
+            <h2>Chỉ 3 bước đơn giản</h2>
+        </div>
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-num">BƯỚC 01</div>
+                <h3>Điền thông tin</h3>
+                <p>Nhập họ tên, chi đoàn và số điện thoại để bắt đầu bài thi.</p>
+            </div>
+            <div class="rule-card">
+                <div class="rule-num">BƯỚC 02</div>
+                <h3>Làm bài trắc nghiệm</h3>
+                <p>Trả lời 20 câu hỏi về tư tưởng, đạo đức, phong cách Hồ Chí Minh.</p>
+            </div>
+            <div class="rule-card">
+                <div class="rule-num">BƯỚC 03</div>
+                <h3>Xem kết quả</h3>
+                <p>Nhận điểm số, thời gian làm bài và xem lại đáp án ngay sau khi nộp.</p>
+            </div>
+            <div class="rule-card">
+                <div class="rule-num">LƯU Ý</div>
+                <h3>Làm bài nghiêm túc</h3>
+                <p>Mỗi người chỉ nên tham gia một lần để đảm bảo tính công bằng của cuộc thi.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section plan-section" id="kehoach">
+
+        <div class="plan-doc-title">
+
+            <h3>Tổ chức Hội thi "Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh" năm 2026</h3>
+        </div>
+
+        <div class="plan-body">
+            <div class="plan-block">
+                <div class="plan-block-head">
+                    <div class="plan-block-num">I</div>
+                    <h4>Mục đích, yêu cầu</h4>
+                </div>
+                <ul class="plan-list">
+                    <li>Tuyên truyền sâu rộng trong đoàn viên, thanh niên về cuộc đời, sự nghiệp cách mạng, tư
+                        tưởng, đạo đức, phong cách Hồ Chí Minh; góp phần nâng cao nhận thức, ý thức trách nhiệm
+                        trong học tập, lao động và rèn luyện.</li>
+                    <li>Đẩy mạnh việc học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh trở thành việc
+                        làm thường xuyên của mỗi đoàn viên, thanh niên.</li>
+                    <li>Tạo sân chơi lành mạnh, bổ ích để đoàn viên, thanh niên hai Chi đoàn giao lưu, học hỏi, tăng
+                        cường đoàn kết và phát huy tinh thần xung kích của tuổi trẻ.</li>
+                </ul>
+            </div>
+
+            <div class="plan-block">
+                <div class="plan-block-head">
+                    <div class="plan-block-num">II</div>
+                    <h4>Đối tượng tham gia</h4>
+                </div>
+                <ul class="plan-list">
+                    <li>Đoàn viên, thanh niên đang sinh hoạt tại Chi đoàn Cụm 12 và Chi đoàn Cụm 16.</li>
+                    <li>Khuyến khích thanh thiếu nhi trên địa bàn tham gia cổ vũ, hưởng ứng.</li>
+                </ul>
+            </div>
+
+            <div class="plan-block">
+                <div class="plan-block-head">
+                    <div class="plan-block-num">III</div>
+                    <h4>Nội dung, hình thức thi</h4>
+                </div>
+                <div class="plan-subgroup">
+                    <div class="plan-subgroup-label">1. Nội dung</div>
+                    <ul class="plan-list">
+                        <li>Tìm hiểu về thân thế, cuộc đời và sự nghiệp cách mạng của Chủ tịch Hồ Chí Minh.</li>
+                        <li>Tìm hiểu tư tưởng, đạo đức, phong cách Hồ Chí Minh.</li>
+                        <li>Những lời dạy của Bác đối với thanh niên, học sinh, sinh viên.</li>
+                        <li>Việc học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh trong giai đoạn hiện
+                            nay.</li>
+                    </ul>
+                </div>
+                <div class="plan-subgroup">
+                    <div class="plan-subgroup-label">2. Hình thức</div>
+                    <ul class="plan-list">
+                        <li>Thi trắc nghiệm gồm 20 câu hỏi, mỗi câu có 04 phương án trả lời.</li>
+                        <li>Người tham gia lựa chọn đáp án đúng trong thời gian quy định.</li>
+                        <li>Kết quả được tính dựa trên số câu trả lời đúng và thời gian hoàn thành.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="cta-band">
+            <h3>Sẵn sàng thử sức chưa?</h3>
+            <p>Cùng kiểm tra hiểu biết của bạn về Bác Hồ kính yêu</p>
+            <a class="btn-cta on-red" href="phapluat.html">Bắt đầu thi <span class="arrow">→</span></a>
+        </div>
+    </section>
+
+    <footer>Đoàn TNCS Hồ Chí Minh · Chi đoàn Cụm 12–16 · Phường Xuân Hương, Đà Lạt</footer>
+
+    <script>
+        // ── Hiệu ứng vệt sáng vàng rơi trên nền đỏ (canvas 2D, nhẹ, không phụ thuộc thư viện) ──
+        (function () {
+            const canvas = document.getElementById('streakCanvas');
+            const ctx = canvas.getContext('2d');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let w, h, dpr;
+            let streaks = [];
+
+            function resize() {
+                const hero = canvas.parentElement;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = hero.clientWidth;
+                h = hero.clientHeight;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function makeStreak() {
+                return {
+                    x: Math.random() * w,
+                    y: Math.random() * -h,
+                    len: 60 + Math.random() * 140,
+                    speed: 0.6 + Math.random() * 1.6,
+                    width: 1 + Math.random() * 2.2,
+                    hue: Math.random() < 0.5 ? '212,160,23' : '255,209,0',
+                    alpha: 0.12 + Math.random() * 0.28
+                };
+            }
+
+            function init() {
+                resize();
+                const count = Math.max(18, Math.min(46, Math.floor(w / 26)));
+                streaks = Array.from({ length: count }, makeStreak);
+            }
+
+            function drawStatic() {
+                // Khung tĩnh nhẹ cho trường hợp giảm chuyển động
+                ctx.clearRect(0, 0, w, h);
+                ctx.save();
+                ctx.globalAlpha = 0.18;
+                for (let i = 0; i < streaks.length; i++) {
+                    const s = streaks[i];
+                    const grad = ctx.createLinearGradient(s.x, s.y, s.x, s.y + s.len);
+                    grad.addColorStop(0, `rgba(${s.hue},0)`);
+                    grad.addColorStop(1, `rgba(${s.hue},${s.alpha})`);
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = s.width;
+                    ctx.beginPath();
+                    ctx.moveTo(s.x, h * 0.3);
+                    ctx.lineTo(s.x, h * 0.3 + s.len);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function frame() {
+                ctx.clearRect(0, 0, w, h);
+                for (let i = 0; i < streaks.length; i++) {
+                    const s = streaks[i];
+                    const grad = ctx.createLinearGradient(s.x, s.y, s.x, s.y + s.len);
+                    grad.addColorStop(0, `rgba(${s.hue},0)`);
+                    grad.addColorStop(1, `rgba(${s.hue},${s.alpha})`);
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = s.width;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(s.x, s.y);
+                    ctx.lineTo(s.x, s.y + s.len);
+                    ctx.stroke();
+
+                    s.y += s.speed * 2.4;
+                    if (s.y > h + 20) {
+                        s.y = -s.len - Math.random() * 160;
+                        s.x = Math.random() * w;
+                    }
+                }
+                requestAnimationFrame(frame);
+            }
+
+            window.addEventListener('resize', () => { resize(); });
+            init();
+            if (reduceMotion) {
+                drawStatic();
+            } else {
+                requestAnimationFrame(frame);
+            }
+        })();
+
+        // ── Navbar: đổi nền khi cuộn + hamburger menu mobile ──
+        (function () {
+            const navbar = document.getElementById('navbar');
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+            function onScroll() {
+                navbar.classList.toggle('scrolled', window.scrollY > 24);
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            function openMenu() {
+                hamburgerBtn.classList.add('open');
+                hamburgerBtn.setAttribute('aria-expanded', 'true');
+                mobileMenu.classList.add('open');
+                mobileMenuOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMenu() {
+                hamburgerBtn.classList.remove('open');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+                mobileMenu.classList.remove('open');
+                mobileMenuOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+            hamburgerBtn.addEventListener('click', () => {
+                hamburgerBtn.classList.contains('open') ? closeMenu() : openMenu();
+            });
+            mobileMenuOverlay.addEventListener('click', closeMenu);
+            mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+        })();
+    </script>
+
+</body>
+
+</html>

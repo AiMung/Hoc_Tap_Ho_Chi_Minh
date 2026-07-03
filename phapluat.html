@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#c1121f" />
+    <title>Trắc nghiệm Tư tưởng, Đạo đức, Phong cách Hồ Chí Minh</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Lexend:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha256/0.9.0/sha256.min.js"></script>
+    <style>
+        :root {
+            --red: #c1121f;
+            /* Đỏ cờ Tổ quốc - màu chủ đạo */
+            --red-dark: #8a0d16;
+            --red-light: #fbe7e5;
+            --red-bright: #e23b2e;
+            --gold: #d4a017;
+            /* Vàng huy hiệu - màu nhấn trang trọng */
+            --gold-dark: #a8790e;
+            --gold-light: #fdf3d9;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-800: #343a40;
+            --green: #2d9d5d;
+            --green-dark: #1a7a45;
+            --green-light: #e8f7ef;
+            --amber: #c98a14;
+            --amber-light: #fdf3df;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.14);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --font: 'Be Vietnam Pro', sans-serif;
+            --font-display: 'Lexend', 'Be Vietnam Pro', sans-serif;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --footer-h: 78px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--gray-50);
+            color: var(--gray-800);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            overscroll-behavior-y: none;
+        }
+
+        button {
+            touch-action: manipulation;
+        }
+
+        /* ── HEADER ── */
+        .app-header {
+            width: 100%;
+            background: var(--white);
+            border-bottom: 3px solid var(--gold);
+            padding: calc(12px + var(--safe-top)) 18px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .app-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--red) 0%, var(--red) 60%, var(--gold) 60%, var(--gold) 100%);
+        }
+
+        .ribbon-icon {
+            width: 40px;
+            height: 40px;
+            animation: ribbonPulse 2.6s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes ribbonPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.07);
+            }
+        }
+
+        .header-text h1 {
+            font-family: var(--font-display);
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--red-dark);
+            line-height: 1.25;
+            letter-spacing: -0.1px;
+        }
+
+        .header-text p {
+            font-size: 11px;
+            color: var(--gray-600);
+            font-weight: 500;
+            margin-top: 1px;
+        }
+
+        /* ── SCREENS ── */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 540px;
+            padding: 20px 16px 32px;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        #screen-quiz {
+            padding-bottom: calc(var(--footer-h) + var(--safe-bottom) + 18px);
+        }
+
+        /* ── REGISTRATION ── */
+        .reg-hero {
+            width: 100%;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            text-align: center;
+            margin-bottom: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(193, 18, 31, 0.35);
+        }
+
+        .reg-hero::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 140px;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 50%;
+        }
+
+        .reg-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .reg-hero-ribbon {
+            font-size: 44px;
+            margin-bottom: 8px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reg-hero h2 {
+            font-family: var(--font-display);
+            color: #fff;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+
+        .reg-hero p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .reg-meta {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 14px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .reg-meta span {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 99px;
+        }
+
+        .form-card {
+            width: 100%;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 22px 18px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 7px;
+            letter-spacing: 0.1px;
+        }
+
+        .form-label span {
+            color: var(--red);
+        }
+
+        .form-input {
+            width: 100%;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: 13px 14px;
+            font-family: var(--font);
+            font-size: 15px;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.12);
+            background: #fff;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-search {
+            width: 100%;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: 13px 40px 13px 14px;
+            font-family: var(--font);
+            font-size: 15px;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+            cursor: pointer;
+            -webkit-appearance: none;
+        }
+
+        .select-search:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.12);
+            background: #fff;
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--gray-400);
+            font-size: 12px;
+            transition: transform .2s;
+        }
+
+        .select-wrapper.open .select-arrow {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .dropdown-list {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            max-height: 230px;
+            overflow-y: auto;
+            z-index: 200;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .dropdown-list.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 13px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background .15s;
+            color: var(--gray-800);
+            font-weight: 500;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover,
+        .dropdown-item.highlighted {
+            background: var(--red-light);
+            color: var(--red-dark);
+        }
+
+        .dropdown-item.selected {
+            background: var(--red-light);
+            color: var(--red-dark);
+            font-weight: 700;
+        }
+
+        .dropdown-empty {
+            padding: 14px;
+            font-size: 13px;
+            color: var(--gray-400);
+            text-align: center;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.2px;
+            transition: transform .18s, box-shadow .18s, opacity .18s;
+            box-shadow: 0 4px 16px rgba(193, 18, 31, 0.38);
+            margin-top: 4px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary-ghost {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: var(--gray-600);
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background .15s, transform .15s;
+        }
+
+        .btn-secondary-ghost:active {
+            transform: scale(0.98);
+            background: var(--gray-100);
+        }
+
+        /* ── QUIZ TOPBAR ── */
+        .quiz-topbar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .quiz-progress-label {
+            font-size: 13px;
+            color: var(--gray-600);
+            font-weight: 600;
+        }
+
+        .quiz-progress-label b {
+            color: var(--gray-800);
+            font-weight: 800;
+        }
+
+        .quiz-timer {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--red-light);
+            color: var(--red-dark);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            border-radius: 50%;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .progress-bar-wrap {
+            width: 100%;
+            background: var(--gray-200);
+            border-radius: 99px;
+            height: 6px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--green), var(--green-dark));
+            border-radius: 99px;
+            transition: width .35s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .question-card {
+            width: 100%;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 22px 18px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 16px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .question-num {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--red);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-800);
+            line-height: 1.55;
+        }
+
+        .options-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            width: 100%;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-800);
+            cursor: pointer;
+            text-align: left;
+            transition: border-color .15s, background .15s, box-shadow .15s, transform .1s;
+            box-shadow: var(--shadow-sm);
+            -webkit-appearance: none;
+            line-height: 1.4;
+        }
+
+        .option-btn:active {
+            transform: scale(0.99);
+        }
+
+        .option-btn.selected {
+            border-color: var(--red);
+            background: var(--red-light);
+            color: var(--red-dark);
+            font-weight: 700;
+            box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.15);
+        }
+
+        .option-key {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            flex-shrink: 0;
+            color: var(--gray-600);
+            transition: all .15s;
+        }
+
+        .option-btn.selected .option-key {
+            background: var(--red);
+            color: #fff;
+        }
+
+        /* ── FIXED BOTTOM NAV BAR ── */
+        .quiz-footer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 150;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: center;
+            padding: 10px 16px calc(10px + var(--safe-bottom));
+        }
+
+        .quiz-footer-inner {
+            width: 100%;
+            max-width: 540px;
+            display: grid;
+            grid-template-columns: 52px 1fr 52px;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .footer-arrow-btn {
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            border-radius: var(--radius-sm);
+            font-size: 19px;
+            color: var(--gray-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .footer-arrow-btn:active {
+            background: var(--gray-100);
+            transform: scale(0.96);
+        }
+
+        .footer-arrow-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .footer-nav-pill {
+            border: none;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #fff;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(193, 18, 31, 0.35);
+            transition: transform .15s;
+        }
+
+        .footer-nav-pill:active {
+            transform: scale(0.98);
+        }
+
+        .footer-nav-pill .pill-count {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 2px 9px;
+            border-radius: 99px;
+            font-size: 12.5px;
+        }
+
+        /* ── NAV SHEET (bottom drawer) ── */
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 20, 22, 0.5);
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s;
+        }
+
+        .nav-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-sheet {
+            position: fixed;
+            left: 50%;
+            bottom: 0;
+            width: 100%;
+            max-width: 540px;
+            background: #fff;
+            border-radius: 22px 22px 0 0;
+            z-index: 301;
+            padding: 16px 18px calc(16px + var(--safe-bottom));
+            box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.25);
+            transform: translate(-50%, 100%);
+            transition: transform .32s cubic-bezier(.32, .72, 0, 1);
+            max-height: 82dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-sheet.open {
+            transform: translate(-50%, 0);
+        }
+
+        .nav-sheet-handle {
+            width: 40px;
+            height: 4px;
+            background: var(--gray-300);
+            border-radius: 99px;
+            margin: 0 auto 14px;
+        }
+
+        .nav-sheet-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .nav-sheet-head h3 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .nav-sheet-head span {
+            font-size: 12.5px;
+            color: var(--gray-600);
+            font-weight: 600;
+        }
+
+        .nav-legend {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            color: var(--gray-600);
+            font-weight: 600;
+        }
+
+        .nav-legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 5px;
+            border: 2px solid var(--gray-300);
+            flex-shrink: 0;
+        }
+
+        .nav-legend-swatch.sw-answered {
+            background: var(--green-light);
+            border-color: var(--green);
+        }
+
+        .nav-legend-swatch.sw-current {
+            border-color: orange;
+            background: var(--red-light);
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 9px;
+            overflow-y: auto;
+            padding-bottom: 6px;
+            flex: 1;
+        }
+
+        .nav-item {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            border: 2px solid var(--gray-200);
+            background: #fff;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--gray-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .12s;
+        }
+
+        .nav-item:active {
+            transform: scale(0.92);
+        }
+
+        .nav-item.answered {
+            background: var(--green-light);
+            border-color: var(--green);
+            color: var(--green-dark);
+        }
+
+        .nav-item.current {
+            border-color: orange;
+            box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.18);
+            color: var(--red-dark);
+        }
+
+        .nav-item.current.answered {
+            background: var(--red-light);
+            border-color: var(--red);
+        }
+
+        .nav-sheet-submit {
+            margin-top: 14px;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(193, 18, 31, 0.32);
+            transition: transform .15s;
+        }
+
+        .nav-sheet-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* ── CONFIRM MODAL ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 20, 22, 0.55);
+            z-index: 400;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 360px;
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 26px 22px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: pop .28s cubic-bezier(.26, 1.4, .48, 1) both;
+        }
+
+        .modal-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .modal-box h3 {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .modal-box p {
+            font-size: 13.5px;
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 13px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: transform .15s;
+        }
+
+        .modal-btn:active {
+            transform: scale(0.97);
+        }
+
+        .modal-btn.ghost {
+            background: var(--gray-100);
+            color: var(--gray-800);
+        }
+
+        .modal-btn.danger {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #fff;
+        }
+
+        /* ── RESULT ── */
+        .result-card {
+            width: 100%;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px 22px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-trophy {
+            font-size: 60px;
+            margin-bottom: 12px;
+            display: block;
+            animation: pop .5s cubic-bezier(.26, 1.6, .48, 1) both;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .result-title {
+            font-family: var(--font-display);
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--red-dark);
+            margin-bottom: 6px;
+        }
+
+        .result-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 22px;
+        }
+
+        .result-score-ring {
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            background: conic-gradient(var(--gold) var(--pct, 0%), var(--gray-100) 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 24px rgba(212, 160, 23, 0.25);
+            position: relative;
+        }
+
+        .result-score-ring::before {
+            content: '';
+            position: absolute;
+            width: 102px;
+            height: 102px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        .result-score-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .result-score-num {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--gold-dark);
+            line-height: 1;
+        }
+
+        .result-score-denom {
+            font-size: 12px;
+            color: var(--gray-400);
+            font-weight: 600;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .stat-box {
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+            padding: 13px 8px;
+            text-align: center;
+            border: 1px solid var(--gray-200);
+        }
+
+        .stat-box-icon {
+            font-size: 19px;
+            margin-bottom: 4px;
+        }
+
+        .stat-box-val {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--gray-800);
+        }
+
+        .stat-box-lbl {
+            font-size: 10.5px;
+            color: var(--gray-400);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .result-message {
+            width: 100%;
+            background: var(--green-light);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            border-left: 4px solid var(--green);
+            font-size: 14px;
+            color: #1a5c3a;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .result-message strong {
+            color: var(--green-dark);
+        }
+
+        .btn-retry {
+            width: 100%;
+            padding: 16px;
+            background: var(--white);
+            color: var(--red);
+            border: 2px solid var(--red);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-retry:active {
+            background: var(--red-light);
+        }
+
+        .review-filter {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin: 18px 0 12px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .review-filter button {
+            flex-shrink: 0;
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            color: var(--gray-600);
+            padding: 8px 14px;
+            border-radius: 99px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .review-filter button.active {
+            background: var(--red-dark);
+            color: #fff;
+            border-color: var(--gray-800);
+        }
+
+        .review-card {
+            width: 100%;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 10px;
+            border-left: 4px solid var(--gray-200);
+        }
+
+        .review-card.correct {
+            border-left-color: var(--green);
+        }
+
+        .review-card.wrong {
+            border-left-color: var(--red);
+        }
+
+        .review-card.empty {
+            border-left-color: var(--amber);
+        }
+
+        .review-q {
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--gray-800);
+            line-height: 1.5;
+        }
+
+        .review-row {
+            font-size: 12.5px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.5;
+        }
+
+        .review-badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 99px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            white-space: nowrap;
+        }
+
+        .review-badge.correct-badge {
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .review-badge.wrong-badge {
+            background: var(--red-light);
+            color: var(--red-dark);
+        }
+
+        .review-badge.right-badge {
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .review-badge.empty-badge {
+            background: var(--amber-light);
+            color: var(--amber);
+        }
+
+        .section-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            margin: 22px 0 4px;
+            width: 100%;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: calc(24px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--gray-800);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 99px;
+            font-size: 13.5px;
+            font-weight: 600;
+            z-index: 9999;
+            transition: transform .3s;
+            pointer-events: none;
+            white-space: nowrap;
+            max-width: 90vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 380px) {
+            .nav-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            .result-stats {
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .screen {
+                padding: 12px 12px 24px;
+            }
+
+            .reg-hero {
+                padding: 20px 16px;
+                margin-bottom: 16px;
+            }
+
+            .reg-hero h2 {
+                font-size: 17px;
+            }
+
+            .reg-hero p {
+                font-size: 12px;
+            }
+
+            .form-card {
+                padding: 18px 14px;
+            }
+
+            .question-card {
+                padding: 18px 14px;
+            }
+
+            .question-text {
+                font-size: 15px;
+            }
+
+            .option-btn {
+                font-size: 13px;
+                padding: 12px 14px;
+                gap: 8px;
+            }
+
+            .option-key {
+                width: 26px;
+                height: 26px;
+                font-size: 12px;
+                border-radius: 6px;
+            }
+
+            .result-card {
+                padding: 24px 16px;
+            }
+
+            .result-title {
+                font-size: 19px;
+            }
+
+            .result-score-ring {
+                width: 108px;
+                height: 108px;
+            }
+
+            .result-score-ring::before {
+                width: 84px;
+                height: 84px;
+            }
+
+            .result-score-num {
+                font-size: 22px;
+            }
+        }
+
+        @media (min-width: 541px) {
+
+            .app-header,
+            .quiz-footer {
+                border-radius: 0;
+            }
+        }
+
+        /* ── FLAG RAIN EFFECT (hiệu ứng rung lắc) ── */
+        .flag-rain-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+
+        .flag-rain-overlay.active {
+            opacity: 1;
+        }
+
+        .flag-piece {
+            position: absolute;
+            top: -60px;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .25));
+            animation: flagFall linear forwards;
+        }
+
+        .flag-piece svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes flagFall {
+            to {
+                transform: translateY(115vh) rotate(360deg);
+            }
+        }
+
+        /* ── SHAKE ONBOARDING TOAST ── */
+        .shake-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 130%);
+            z-index: 100000;
+            background: #0f172a;
+            color: #fff;
+            padding: 14px 16px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            max-width: 92vw;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+            transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        .shake-toast.show {
+            transform: translate(-50%, 0);
+        }
+
+        .shake-toast button {
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #c1121f, #8a0d16);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <svg class="ribbon-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="var(--red)" />
+            <circle cx="20" cy="20" r="18" fill="none" stroke="var(--gold)" stroke-width="1.6" />
+            <path
+                d="M 20.0,11.0 L 22.12,17.09 L 28.56,17.22 L 23.42,21.11 L 25.29,27.28 L 20.0,23.6 L 14.71,27.28 L 16.58,21.11 L 11.44,17.22 L 17.88,17.09 Z"
+                fill="var(--gold)" />
+        </svg>
+        <div class="header-text">
+            <h1>Trắc nghiệm Tư tưởng, Đạo đức, Phong cách Hồ Chí Minh</h1>
+            <p>Chi đoàn Cụm 12 – Cụm 16 · Phường Xuân Hương, Đà Lạt</p>
+        </div>
+    </header>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ── SCREEN 1: ĐĂNG KÝ ── -->
+    <div class="screen active" id="screen-reg">
+        <div class="reg-hero">
+            <span class="reg-hero-ribbon">⭐</span>
+            <h2>Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh</h2>
+            <p>Hội thi tìm hiểu kiến thức về tư tưởng, đạo đức, phong cách Hồ Chí Minh — cùng rèn luyện "đức và tài",
+                xứng đáng là chủ nhân tương lai của nước nhà.</p>
+            <div class="reg-meta">
+                <span>📋 20 câu hỏi</span>
+                <span>⏱️ Không giới hạn giờ</span>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="form-group">
+                <label class="form-label">Họ và tên <span>*</span></label>
+                <input class="form-input" id="reg-name" type="text" placeholder="Nhập họ và tên đầy đủ"
+                    autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Đơn vị / Chi đoàn <span>*</span></label>
+                <div class="select-wrapper" id="select-wrapper">
+                    <input class="select-search" id="unit-search" type="text" placeholder="Gõ để tìm kiếm đơn vị..."
+                        autocomplete="off" readonly />
+                    <span class="select-arrow">▼</span>
+                    <div class="dropdown-list" id="unit-dropdown"></div>
+                </div>
+                <input type="hidden" id="reg-unit" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Số điện thoại <span>*</span></label>
+                <input class="form-input" id="reg-phone" type="tel" placeholder="Nhập số điện thoại" autocomplete="off"
+                    inputmode="numeric" />
+            </div>
+
+            <button class="btn-primary" id="btn-start" onclick="startQuiz()">🚀 Bắt đầu làm bài</button>
+            <button class="btn-secondary-ghost" onclick="location.href='/index.html'">👈 Quay lại trang chủ</button>
+        </div>
+    </div>
+
+    <!-- ── SCREEN 2: LÀM BÀI ── -->
+    <div class="screen" id="screen-quiz">
+        <div class="quiz-topbar">
+            <span class="quiz-progress-label">Đã làm <b id="answered-count">0</b>/<b id="q-total">20</b> câu</span>
+            <div class="quiz-timer">
+                <div class="timer-dot"></div><span id="timer-display">00:00</span>
+            </div>
+        </div>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <div class="question-card">
+            <div class="question-num" id="q-num-label">CÂU HỎI 1/20</div>
+            <div class="question-text" id="q-text"></div>
+        </div>
+        <div class="options-list" id="options-list"></div>
+    </div>
+
+    <!-- BOTTOM NAV BAR (chỉ hiện khi làm bài) -->
+    <div class="quiz-footer" id="quiz-footer" style="display:none;">
+        <div class="quiz-footer-inner">
+            <button class="footer-arrow-btn" id="btn-prev" onclick="prevQuestion()">‹</button>
+            <button class="footer-nav-pill" onclick="openNav()">
+                Danh sách câu hỏi <span class="pill-count" id="pill-count">0/20</span>
+            </button>
+            <button class="footer-arrow-btn" id="btn-next-arrow" onclick="nextQuestion()">›</button>
+        </div>
+    </div>
+
+    <!-- NAV SHEET -->
+    <div class="nav-overlay" id="nav-overlay" onclick="closeNav()"></div>
+    <div class="nav-sheet" id="nav-sheet">
+        <div class="nav-sheet-handle"></div>
+        <div class="nav-sheet-head">
+            <h3>Danh sách câu hỏi</h3>
+            <span id="nav-sheet-sub">0/20 đã làm</span>
+        </div>
+        <div class="nav-legend">
+            <div class="nav-legend-item"><span class="nav-legend-swatch"></span> Chưa làm</div>
+            <div class="nav-legend-item"><span class="nav-legend-swatch sw-answered"></span> Đã làm</div>
+            <div class="nav-legend-item"><span class="nav-legend-swatch sw-current"></span> Đang xem</div>
+        </div>
+        <div class="nav-grid" id="nav-grid"></div>
+        <button class="nav-sheet-submit" onclick="requestSubmit()">Nộp bài</button>
+    </div>
+
+    <!-- CONFIRM MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-icon">⚠️</div>
+            <h3 id="modal-title">Bạn còn câu chưa trả lời</h3>
+            <p id="modal-text">Vẫn còn một số câu chưa được trả lời. Bạn có chắc muốn nộp bài không?</p>
+            <div class="modal-actions">
+                <button class="modal-btn ghost" onclick="closeModal()">Tiếp tục làm</button>
+                <button class="modal-btn danger" onclick="confirmSubmit()">Nộp bài ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── SCREEN 3: KẾT QUẢ ── -->
+    <div class="screen" id="screen-result">
+        <div class="result-card">
+            <span class="result-trophy" id="result-trophy">🏆</span>
+            <div class="result-title" id="result-title">Xuất sắc!</div>
+            <div class="result-name" id="result-name"></div>
+            <div class="result-score-ring" id="score-ring">
+                <div class="result-score-inner">
+                    <div class="result-score-num" id="score-num">0</div>
+                    <div class="result-score-denom" id="score-denom">/20</div>
+                </div>
+            </div>
+            <div class="result-stats">
+                <div class="stat-box">
+                    <div class="stat-box-icon">⏱️</div>
+                    <div class="stat-box-val" id="res-time">--:--</div>
+                    <div class="stat-box-lbl">Thời gian</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-icon">✅</div>
+                    <div class="stat-box-val" id="res-correct">0</div>
+                    <div class="stat-box-lbl">Câu đúng</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-icon">✏️</div>
+                    <div class="stat-box-val" id="res-empty">0</div>
+                    <div class="stat-box-lbl">Bỏ trống</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-message" id="result-message"></div>
+        <button class="btn-retry" onclick="resetGame()">🔄 Thi lại</button>
+
+        <div class="section-title">📋 Xem lại đáp án</div>
+        <div class="review-filter">
+            <button class="active" data-f="all" onclick="setReviewFilter('all')">Tất cả</button>
+            <button data-f="wrong" onclick="setReviewFilter('wrong')">Câu sai</button>
+            <button data-f="correct" onclick="setReviewFilter('correct')">Câu đúng</button>
+            <button data-f="empty" onclick="setReviewFilter('empty')">Bỏ trống</button>
+        </div>
+        <div id="review-list" style="width:100%"></div>
+    </div>
+    <!-- FLAG RAIN OVERLAY -->
+    <div class="flag-rain-overlay" id="flagRainOverlay"></div>
+
+    <!-- SHAKE ONBOARDING TOAST -->
+    <div class="shake-toast" id="shakeToast">
+        <span>🇻🇳 Bí mật nhỏ: lắc điện thoại để về trang chủ!</span>
+        <button onclick="dismissShakeOnboarding()">Đã hiểu</button>
+    </div>
+
+    <script>
+        // ────────────────────────────────────────────────
+        // ĐƠN VỊ / CHI ĐOÀN
+        // ────────────────────────────────────────────────
+        const UNITS = [
+            'Tổ dân phố Thiện Mỹ',
+            'Tổ dân phố Đồng Thiện',
+            'Tổ dân phố Ngô Thì Nhậm',
+            'Tổ dân phố Nam Thiên',
+            'Tổ dân phố Huyền Trân Công Chúa',
+            'Tổ dân phố Ngô Thì Sỹ',
+            'Tổ dân phố An Bình 1',
+            'Tổ dân phố An Bình 2',
+            'Tổ dân phố Nguyễn Trung Trực 2'
+        ];
+
+        // ────────────────────────────────────────────────
+        // BỘ CÂU HỎI — 20 câu (đáp án đúng đã băm SHA-256)
+        // Nguồn: Hội thi "Học tập và làm theo tư tưởng, đạo đức,
+        // phong cách Hồ Chí Minh" — Chi đoàn Cụm 12-16, P. Xuân Hương
+        // ────────────────────────────────────────────────
+        const QUESTIONS = [
+            { "q": "Chủ tịch Hồ Chí Minh coi ai là nhân tố hàng đầu quyết định vận mệnh đất nước trong tương lai?", "opts": ["A. Công nhân", "B. Nông dân", "C. Học sinh, sinh viên", "D. Doanh nhân"], "hash": "974ff3d2b26d407cdabc9c5e319ffeea497cac0f63d9f4ff09b3b5f28e611e72" },
+
+        ];
+
+        // ────────────────────────────────────────────────
+        // GOOGLE FORM CONFIG
+        // ────────────────────────────────────────────────
+        const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSca9h-QsyeUHQ-2zgMh5k_KyYkdu8Y6gIyVMpYKktbYxdLtBw/formResponse";
+        const FIELDS = {
+            name: "entry.1753202397",
+            unit: "entry.1154640802",
+            phone: "entry.1482482092",
+            time: "entry.1264370197",
+            score: "entry.2094734304"
+        };
+
+        // ────────────────────────────────────────────────
+        // STATE
+        // ────────────────────────────────────────────────
+        let player = { name: '', unit: '', phone: '' };
+        let shuffledQ = [];
+        let currentIdx = 0;
+        let answers = [];           // mảng cùng độ dài shuffledQ: null hoặc { chosen }
+        let timerSec = 0;
+        let timerInterval = null;
+        let selectedUnit = '';
+        let reviewFilter = 'all';
+        let lastReviewData = [];
+        let autoAdvanceTimer = null;
+
+        // ────────────────────────────────────────────────
+        // DROPDOWN ĐƠN VỊ
+        // ────────────────────────────────────────────────
+        const unitSearch = document.getElementById('unit-search');
+        const unitDropdown = document.getElementById('unit-dropdown');
+        const unitHidden = document.getElementById('reg-unit');
+        const selectWrapper = document.getElementById('select-wrapper');
+        let dropdownOpen = false;
+
+        function renderDropdown(filter = '') {
+            const lower = filter.toLowerCase().trim();
+            const items = lower ? UNITS.filter(u => u.toLowerCase().includes(lower)) : UNITS;
+            if (!items.length) {
+                unitDropdown.innerHTML = '<div class="dropdown-empty">Không tìm thấy đơn vị</div>';
+            } else {
+                unitDropdown.innerHTML = items.map(u =>
+                    `<div class="dropdown-item${u === selectedUnit ? ' selected' : ''}" onclick="selectUnit('${u.replace(/'/g, "&#39;")}')">${u}</div>`
+                ).join('');
+            }
+        }
+
+        function openDropdown() {
+            unitSearch.readOnly = false;
+            selectWrapper.classList.add('open');
+            if (!dropdownOpen) {
+                dropdownOpen = true;
+                unitDropdown.classList.add('open');
+                renderDropdown(unitSearch.value);
+                unitSearch.select();
+            }
+        }
+
+        function closeDropdown() {
+            dropdownOpen = false;
+            unitDropdown.classList.remove('open');
+            selectWrapper.classList.remove('open');
+            unitSearch.readOnly = true;
+            if (!selectedUnit) unitSearch.value = '';
+        }
+
+        function selectUnit(name) {
+            selectedUnit = name;
+            unitHidden.value = name;
+            unitSearch.value = name;
+            unitSearch.readOnly = true;
+            closeDropdown();
+            validateReg();
+        }
+
+        unitSearch.addEventListener('click', openDropdown);
+        unitSearch.addEventListener('input', () => renderDropdown(unitSearch.value));
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.select-wrapper')) closeDropdown();
+        });
+
+        // ────────────────────────────────────────────────
+        // VALIDATE FORM
+        // ────────────────────────────────────────────────
+        function validateReg() {
+            const n = document.getElementById('reg-name').value.trim();
+            const p = document.getElementById('reg-phone').value.trim();
+            const u = unitHidden.value;
+            const ok = n.length >= 2 && p.length >= 9 && u;
+            document.getElementById('btn-start').disabled = !ok;
+        }
+        document.getElementById('reg-name').addEventListener('input', validateReg);
+        document.getElementById('reg-phone').addEventListener('input', validateReg);
+        validateReg();
+
+        // ────────────────────────────────────────────────
+        // SHUFFLE
+        // ────────────────────────────────────────────────
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        // ────────────────────────────────────────────────
+        // START QUIZ
+        // ────────────────────────────────────────────────
+        function startQuiz() {
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const unit = unitHidden.value;
+            if (!name || !phone || !unit) { showToast('Vui lòng điền đầy đủ thông tin!'); return; }
+            if (phone.length < 9) { showToast('Số điện thoại không hợp lệ!'); return; }
+
+            player = { name, unit, phone };
+
+            shuffledQ = shuffle(QUESTIONS).map(q => ({ ...q, shuffledOpts: shuffle(q.opts) }));
+            answers = new Array(shuffledQ.length).fill(null);
+            currentIdx = 0;
+            timerSec = 0;
+            clearTimeout(autoAdvanceTimer);
+
+            document.getElementById('q-total').textContent = shuffledQ.length;
+            document.getElementById('score-denom').textContent = '/' + shuffledQ.length;
+            document.getElementById('quiz-footer').style.display = 'flex';
+
+            showScreen('screen-quiz');
+            startTimer();
+            renderQuestion();
+        }
+
+        // ────────────────────────────────────────────────
+        // TIMER
+        // ────────────────────────────────────────────────
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timerSec++;
+                document.getElementById('timer-display').textContent = formatTime(timerSec);
+            }, 1000);
+        }
+
+        function formatTime(s) {
+            const m = Math.floor(s / 60).toString().padStart(2, '0');
+            const ss = (s % 60).toString().padStart(2, '0');
+            return `${m}:${ss}`;
+        }
+
+        // ────────────────────────────────────────────────
+        // RENDER QUESTION
+        // ────────────────────────────────────────────────
+        function renderQuestion() {
+            const q = shuffledQ[currentIdx];
+            const total = shuffledQ.length;
+            const keys = ['A', 'B', 'C', 'D'];
+            const answeredCount = answers.filter(a => a).length;
+
+            document.getElementById('q-num-label').textContent = `CÂU HỎI ${currentIdx + 1}/${total}`;
+            document.getElementById('q-text').textContent = q.q;
+            document.getElementById('answered-count').textContent = answeredCount;
+            document.getElementById('pill-count').textContent = `${answeredCount}/${total}`;
+            document.getElementById('progress-fill').style.width = `${(answeredCount / total) * 100}%`;
+
+            document.getElementById('btn-prev').disabled = currentIdx === 0;
+            document.getElementById('btn-next-arrow').textContent = currentIdx === total - 1 ? '✓' : '›';
+
+            const chosen = answers[currentIdx] ? answers[currentIdx].chosen : null;
+            const list = document.getElementById('options-list');
+            list.innerHTML = q.shuffledOpts.map((opt, i) => {
+                const isSel = opt === chosen;
+                return `<button class="option-btn${isSel ? ' selected' : ''}" onclick="selectOption(this,'${escapeQ(opt)}')" data-opt="${escapeQ(opt)}">
+          <span class="option-key">${keys[i]}</span>${opt.substring(3)}
+        </button>`;
+            }).join('');
+
+            window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+        }
+
+        function escapeQ(s) { return s.replace(/'/g, "&#39;").replace(/"/g, '&quot;'); }
+
+        function selectOption(el, optText) {
+            const wasAnswered = !!answers[currentIdx];
+            const answeredIdx = currentIdx;
+
+            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            answers[currentIdx] = { chosen: optText };
+
+            const answeredCount = answers.filter(a => a).length;
+            const total = shuffledQ.length;
+            document.getElementById('answered-count').textContent = answeredCount;
+            document.getElementById('pill-count').textContent = `${answeredCount}/${total}`;
+            document.getElementById('progress-fill').style.width = `${(answeredCount / total) * 100}%`;
+
+            // Tự động chuyển câu kế tiếp khi vừa trả lời lần đầu (không áp dụng khi quay lại sửa đáp án)
+            if (!wasAnswered) {
+                clearTimeout(autoAdvanceTimer);
+                autoAdvanceTimer = setTimeout(() => {
+                    if (currentIdx !== answeredIdx) return; // người dùng đã tự chuyển câu trong lúc chờ
+                    if (currentIdx >= shuffledQ.length - 1) {
+                        requestSubmit();
+                    } else {
+                        currentIdx++;
+                        renderQuestion();
+                    }
+                }, 420);
+            }
+        }
+
+        // ────────────────────────────────────────────────
+        // PREV / NEXT
+        // ────────────────────────────────────────────────
+        function prevQuestion() {
+            clearTimeout(autoAdvanceTimer);
+            if (currentIdx === 0) return;
+            currentIdx--;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            clearTimeout(autoAdvanceTimer);
+            if (currentIdx >= shuffledQ.length - 1) { requestSubmit(); return; }
+            currentIdx++;
+            renderQuestion();
+        }
+
+        function goToQuestion(idx) {
+            clearTimeout(autoAdvanceTimer);
+            currentIdx = idx;
+            renderQuestion();
+            closeNav();
+        }
+
+        // ────────────────────────────────────────────────
+        // NAV SHEET
+        // ────────────────────────────────────────────────
+        function buildNavGrid() {
+            const grid = document.getElementById('nav-grid');
+            grid.innerHTML = shuffledQ.map((_, i) => {
+                let cls = 'nav-item';
+                if (i === currentIdx) cls += ' current';
+                if (answers[i]) cls += ' answered';
+                return `<button class="${cls}" onclick="goToQuestion(${i})">${i + 1}</button>`;
+            }).join('');
+            const answeredCount = answers.filter(a => a).length;
+            document.getElementById('nav-sheet-sub').textContent = `${answeredCount}/${shuffledQ.length} đã làm`;
+        }
+
+        function openNav() {
+            clearTimeout(autoAdvanceTimer);
+            buildNavGrid();
+            document.getElementById('nav-overlay').classList.add('open');
+            document.getElementById('nav-sheet').classList.add('open');
+        }
+
+        function closeNav() {
+            document.getElementById('nav-overlay').classList.remove('open');
+            document.getElementById('nav-sheet').classList.remove('open');
+        }
+
+        // ────────────────────────────────────────────────
+        // SUBMIT FLOW
+        // ────────────────────────────────────────────────
+        function requestSubmit() {
+            const unanswered = answers.filter(a => !a).length;
+            if (unanswered === 0) {
+                finishQuiz();
+                return;
+            }
+            document.getElementById('modal-title').textContent = `Còn ${unanswered} câu chưa trả lời`;
+            document.getElementById('modal-text').textContent = `Bạn vẫn còn ${unanswered} câu chưa chọn đáp án. Những câu này sẽ được tính là sai. Bạn có chắc muốn nộp bài không?`;
+            document.getElementById('modal-overlay').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('open');
+        }
+
+        function confirmSubmit() {
+            closeModal();
+            finishQuiz();
+        }
+
+        // ────────────────────────────────────────────────
+        // FINISH
+        // ────────────────────────────────────────────────
+        function finishQuiz() {
+            clearTimeout(autoAdvanceTimer);
+            clearInterval(timerInterval);
+            closeNav();
+            const total = shuffledQ.length;
+
+            lastReviewData = shuffledQ.map((q, i) => {
+                const a = answers[i];
+                const correctText = q.opts.find(o => sha256(o) === q.hash) || '—';
+                const isEmpty = !a;
+                const isCorrect = a ? sha256(a.chosen) === q.hash : false;
+                return { q: q.q, chosen: a ? a.chosen : null, correct: isCorrect, empty: isEmpty, correctText };
+            });
+
+            const correct = lastReviewData.filter(r => r.correct).length;
+            const empty = lastReviewData.filter(r => r.empty).length;
+            const timeStr = formatTime(timerSec);
+            // Điểm số gửi vào Google Form theo thang phần trăm (0-100)
+            const scoreVal = Math.round((correct / total) * 100);
+
+            document.getElementById('quiz-footer').style.display = 'none';
+
+            const pct = Math.round((correct / total) * 100);
+            document.getElementById('score-ring').style.setProperty('--pct', pct + '%');
+            document.getElementById('score-num').textContent = correct;
+            document.getElementById('score-denom').textContent = '/' + total;
+
+            let trophy = '🏆', title = 'Xuất sắc!', msg = '';
+            if (pct === 100) { trophy = '🥇'; title = 'Hoàn hảo! Tuyệt vời!'; }
+            else if (pct >= 80) { trophy = '🏆'; title = 'Rất giỏi!'; }
+            else if (pct >= 60) { trophy = '🎉'; title = 'Khá tốt!'; }
+            else if (pct >= 40) { trophy = '📚'; title = 'Cần ôn luyện thêm!'; }
+            else { trophy = '💪'; title = 'Hãy tiếp tục học hỏi!'; }
+
+            if (pct >= 80) msg = `<strong>Chúc mừng ${player.name}!</strong> Bạn đã nắm vững tư tưởng, đạo đức, phong cách Hồ Chí Minh. Hãy tiếp tục học tập và rèn luyện theo lời Bác dạy!`;
+            else if (pct >= 50) msg = `Cảm ơn <strong>${player.name}</strong> đã tham gia! Hãy tìm hiểu thêm để hiểu sâu hơn về tư tưởng, đạo đức, phong cách Hồ Chí Minh.`;
+            else msg = `<strong>${player.name}</strong> ơi, đừng nản lòng! Hãy đọc kỹ phần đáp án bên dưới và ôn lại những lời dạy quý báu của Bác nhé.`;
+
+            document.getElementById('result-trophy').textContent = trophy;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-name').textContent = player.name + ' · ' + player.unit;
+            document.getElementById('res-time').textContent = timeStr;
+            document.getElementById('res-correct').textContent = `${correct}/${total}`;
+            document.getElementById('res-empty').textContent = empty;
+            document.getElementById('result-message').innerHTML = msg;
+
+            reviewFilter = 'all';
+            document.querySelectorAll('.review-filter button').forEach(b => b.classList.toggle('active', b.dataset.f === 'all'));
+            renderReview();
+
+            submitForm(scoreVal, timeStr);
+
+            showScreen('screen-result');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ────────────────────────────────────────────────
+        // REVIEW
+        // ────────────────────────────────────────────────
+        function setReviewFilter(f) {
+            reviewFilter = f;
+            document.querySelectorAll('.review-filter button').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+            renderReview();
+        }
+
+        function renderReview() {
+            const list = document.getElementById('review-list');
+            const filtered = lastReviewData.filter((r, i) => {
+                if (reviewFilter === 'all') return true;
+                if (reviewFilter === 'wrong') return !r.correct && !r.empty;
+                if (reviewFilter === 'correct') return r.correct;
+                if (reviewFilter === 'empty') return r.empty;
+                return true;
+            });
+
+            if (!filtered.length) {
+                list.innerHTML = `<div class="review-card"><div class="review-q">Không có câu nào ở mục này 🎉</div></div>`;
+                return;
+            }
+
+            list.innerHTML = lastReviewData.map((r, i) => {
+                if (reviewFilter === 'wrong' && (r.correct || r.empty)) return '';
+                if (reviewFilter === 'correct' && !r.correct) return '';
+                if (reviewFilter === 'empty' && !r.empty) return '';
+
+                let cardCls = r.empty ? 'empty' : (r.correct ? 'correct' : 'wrong');
+                let badge = r.empty ? `<span class="review-badge empty-badge">✎ Bỏ trống</span>` :
+                    (r.correct ? `<span class="review-badge correct-badge">✓ Đúng</span>` : `<span class="review-badge wrong-badge">✗ Sai</span>`);
+
+                return `<div class="review-card ${cardCls}">
+          <div class="review-q">Câu ${i + 1}: ${r.q}</div>
+          <div class="review-row">${badge}<span>${r.empty ? 'Bạn chưa chọn đáp án' : 'Bạn chọn: ' + r.chosen}</span></div>
+          ${(!r.correct) ? `<div class="review-row"><span class="review-badge right-badge">✓ Đúng</span><span>${r.correctText}</span></div>` : ''}
+        </div>`;
+            }).join('');
+        }
+
+        // ────────────────────────────────────────────────
+        // SUBMIT TO GOOGLE FORM
+        // ────────────────────────────────────────────────
+        function submitForm(score, timeStr) {
+            const data = new FormData();
+            data.append(FIELDS.name, player.name);
+            data.append(FIELDS.unit, player.unit);
+            data.append(FIELDS.phone, player.phone);
+            data.append(FIELDS.time, timeStr);
+            data.append(FIELDS.score, score);
+            fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: data }).catch(() => { });
+        }
+
+        // ────────────────────────────────────────────────
+        // RESET
+        // ────────────────────────────────────────────────
+        function resetGame() {
+            clearInterval(timerInterval);
+            selectedUnit = '';
+            document.getElementById('unit-search').value = '';
+            document.getElementById('unit-search').readOnly = true;
+            document.getElementById('reg-unit').value = '';
+            document.getElementById('reg-name').value = '';
+            document.getElementById('reg-phone').value = '';
+            validateReg();
+            showScreen('screen-reg');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ────────────────────────────────────────────────
+        // UTILS
+        // ────────────────────────────────────────────────
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        // ── SHAKE TO REVEAL FLAG (game → index, CHỈ Ở MÀN ĐĂNG KÝ) ──
+        (function () {
+            const SHAKE_THRESHOLD = 18;
+            const SHAKE_COOLDOWN = 4000;
+            let lastX, lastY, lastZ, lastShakeTime = 0, listening = false;
+
+            function handleMotion(e) {
+                const acc = e.accelerationIncludingGravity;
+                if (!acc) return;
+                const { x, y, z } = acc;
+                if (lastX === undefined) { lastX = x; lastY = y; lastZ = z; return; }
+                const delta = Math.abs(x - lastX) + Math.abs(y - lastY) + Math.abs(z - lastZ);
+                lastX = x; lastY = y; lastZ = z;
+                const now = Date.now();
+                if (delta > SHAKE_THRESHOLD && now - lastShakeTime > SHAKE_COOLDOWN) {
+                    lastShakeTime = now;
+                    onShakeDetected();
+                }
+            }
+
+            function startListening() {
+                if (listening) return;
+                listening = true;
+                window.addEventListener('devicemotion', handleMotion);
+            }
+
+            window.requestMotionPermission = function () {
+                if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                    DeviceMotionEvent.requestPermission().then(state => {
+                        if (state === 'granted') startListening();
+                    }).catch(() => { });
+                } else {
+                    startListening();
+                }
+            };
+        })();
+
+        function onShakeDetected() {
+            // Chỉ kích hoạt khi đang ở màn ĐĂNG KÝ — tuyệt đối không cho rời trang khi đang làm bài/xem kết quả
+            const regScreen = document.getElementById('screen-reg');
+            if (!regScreen || !regScreen.classList.contains('active')) return;
+            triggerFlagRain(2500, () => {
+                window.location.href = 'index.html';
+            });
+        }
+
+        // Cờ nhỏ vẽ bằng SVG nội tuyến (không phụ thuộc ảnh ngoài) — nền đỏ, sao vàng 5 cánh
+        const FLAG_SVG = '<svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" rx="1.5" fill="#c1121f"/><path d="M 15.0,4.7 L 16.23,8.3 L 20.04,8.36 L 17.0,10.65 L 18.12,14.29 L 15.0,12.1 L 11.88,14.29 L 13.0,10.65 L 9.96,8.36 L 13.77,8.3 Z" fill="#ffd100"/></svg>';
+
+        function triggerFlagRain(durationMs, onDone) {
+            const overlay = document.getElementById('flagRainOverlay');
+            overlay.innerHTML = '';
+            overlay.classList.add('active');
+            const count = 60;
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'flag-piece';
+                piece.innerHTML = FLAG_SVG;
+                piece.style.left = Math.random() * 100 + 'vw';
+                const size = 28 + Math.random() * 30;
+                piece.style.width = size + 'px';
+                piece.style.height = (size * 2 / 3) + 'px';
+                piece.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+                piece.style.animationDelay = (Math.random() * 0.6) + 's';
+                overlay.appendChild(piece);
+            }
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                overlay.innerHTML = '';
+                if (onDone) onDone();
+            }, durationMs);
+        }
+
+        function dismissShakeOnboarding() {
+            document.getElementById('shakeToast').classList.remove('show');
+            localStorage.setItem('shakeFlagOnboarded', '1');
+            requestMotionPermission();
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if (!localStorage.getItem('shakeFlagOnboarded')) {
+                    document.getElementById('shakeToast').classList.add('show');
+                } else {
+                    requestMotionPermission();
+                }
+            }, 1200);
+        });
+    </script>
+</body>
+
+</html>
